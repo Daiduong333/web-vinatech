@@ -1,0 +1,42 @@
+media:
+  input: images
+  output: images
+
+content:
+  - name: settings
+    label: Cài đặt chung & Logo
+    type: file
+    path: data/settings.json
+    fields:
+      - name: site_title
+        label: Tên Website
+        type: string
+      - name: logo
+        label: Logo Website
+        type: image
+      - name: about_text
+        label: Giới thiệu
+        type: text
+      - name: contact_email
+        label: Email liên hệ
+        type: string
+
+  - name: posts
+    label: Bài viết
+    type: collection
+    path: posts
+    format: json
+    filename: "{year}-{month}-{day}-{primary}.json"
+    fields:
+      - name: title
+        label: Tiêu đề
+        type: string
+      - name: date
+        label: Ngày đăng
+        type: date
+      - name: thumbnail
+        label: Ảnh đại diện
+        type: image
+      - name: content
+        label: Nội dung
+        type: rich-text

@@ -4,39 +4,115 @@ media:
 
 content:
   - name: settings
-    label: Cài đặt chung & Logo
+    label: Thông tin chung & Logo
     type: file
     path: data/settings.json
     fields:
-      - name: site_title
-        label: Tên Website
+      - name: brand_name
+        label: Tên thương hiệu
+        type: string
+      - name: slogan
+        label: Slogan
         type: string
       - name: logo
-        label: Logo Website
+        label: Logo website
         type: image
-      - name: about_text
-        label: Giới thiệu
-        type: text
-      - name: contact_email
+      - name: hotline
+        label: Số điện thoại / Hotline
+        type: string
+      - name: email
         label: Email liên hệ
         type: string
+      - name: address
+        label: Địa chỉ trụ sở
+        type: string
 
-  - name: posts
-    label: Bài viết
+  - name: products
+    label: Danh mục Sản phẩm
     type: collection
-    path: posts
+    path: posts/products
     format: json
     filename: "{year}-{month}-{day}-{primary}.json"
     fields:
+      - name: category
+        label: Mã danh mục (pump / filter / salt / led / clean)
+        type: string
+      - name: categoryName
+        label: Tên danh mục hiển thị
+        type: string
+      - name: brand
+        label: Thương hiệu
+        type: string
+      - name: name
+        label: Tên sản phẩm
+        type: string
+      - name: image
+        label: Ảnh sản phẩm
+        type: image
+      - name: specs
+        label: Thông số kỹ thuật
+        type: string
+      - name: price
+        label: Giá tham khảo
+        type: string
+      - name: desc
+        label: Mô tả chi tiết
+        type: text
+
+  - name: projects
+    label: Công trình thực tế
+    type: collection
+    path: posts/projects
+    format: json
+    filename: "{year}-{month}-{day}-{primary}.json"
+    fields:
+      - name: category
+        label: Loại hình (villa / resort / rooftop)
+        type: string
+      - name: categoryName
+        label: Tên loại hình hiển thị
+        type: string
       - name: title
-        label: Tiêu đề
+        label: Tên công trình
+        type: string
+      - name: location
+        label: Địa điểm
+        type: string
+      - name: area
+        label: Quy mô diện tích
+        type: string
+      - name: tech
+        label: Công nghệ áp dụng
+        type: string
+      - name: image
+        label: Ảnh công trình
+        type: image
+      - name: summary
+        label: Mô tả công trình
+        type: text
+
+  - name: blogs
+    label: Tin tức & Cẩm nang
+    type: collection
+    path: posts/blogs
+    format: json
+    filename: "{year}-{month}-{day}-{primary}.json"
+    fields:
+      - name: tag
+        label: Chuyên mục
         type: string
       - name: date
         label: Ngày đăng
-        type: date
-      - name: thumbnail
+        type: string
+      - name: title
+        label: Tiêu đề bài viết
+        type: string
+      - name: image
         label: Ảnh đại diện
         type: image
+      - name: excerpt
+        label: Tóm tắt ngắn
+        type: text
       - name: content
-        label: Nội dung
-        type: rich-text
+        label: Nội dung chi tiết (hỗ trợ thẻ HTML như <p>, <ul>, <li>)
+        type: code
